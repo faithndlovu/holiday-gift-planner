@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday gift planner</title>
+<meta name="description" content="Plan gifts, budgets and wish lists for everyone on your list, with a countdown to the big day and a combined shopping list.">
+<meta name="claude:search" content="A holiday gift planner for keeping track of presents, budgets and wish lists for each person on your list. Add people with a budget, log gift ideas with prices and move them from idea to bought, wrapped and given, while budget bars and a countdown to the big day keep you on track. Includes a combined shopping list. Like a Christmas gift list, present tracker or holiday budget planner.">
+<meta name="theme-color" content="#0e3b2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='12' width='24' height='17' rx='3' fill='%23c4122f'/%3E%3Crect x='2' y='8' width='28' height='7' rx='2' fill='%23a50e27'/%3E%3Crect x='14' y='8' width='4' height='21' fill='%23f2b632'/%3E%3Cpath d='M16 8c-5-6-10-2-6 0M16 8c5-6 10-2 6 0' fill='none' stroke='%23f2b632' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme.js"></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap topbar">
+    <span class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="12" width="24" height="17" rx="3" fill="#c4122f"/><rect x="2" y="8" width="28" height="7" rx="2" fill="#a50e27"/><rect x="14" y="8" width="4" height="21" fill="#f2b632"/><path d="M16 8c-5-6-10-2-6 0M16 8c5-6 10-2 6 0" fill="none" stroke="#f2b632" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>Gift planner</span>
+    </span>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme: automatic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+        <span id="themeL">Auto</span>
+      </button>
+      <button class="icon-btn" id="setBtn2" type="button" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </div>
+  </div>
+  <div class="wrap hgrid">
+    <div>
+      <h1>Holiday <em>gift</em> planner</h1>
+      <p class="lede">Gifts, budgets and wish lists for everyone you love, all in one place.</p>
+      <div class="count"><b class="num" id="cdN">–</b><span id="cdL">days to go</span><button type="button" id="setBtn">Change date</button></div>
+    </div>
+    <svg class="art" viewBox="0 0 360 230" role="img" aria-label="A stack of wrapped presents">
+      <ellipse cx="180" cy="218" rx="160" ry="10" fill="rgb(0 0 0/.22)"/>
+      <rect x="30" y="118" width="132" height="100" rx="8" fill="#c4122f"/><rect x="88" y="118" width="16" height="100" fill="#f2b632"/><rect x="24" y="104" width="144" height="26" rx="6" fill="#a50e27"/><rect x="88" y="104" width="16" height="26" fill="#f2b632"/>
+      <path d="M96 104c-30-34-58-10-36 0M96 104c30-34 58-10 36 0" fill="none" stroke="#f2b632" stroke-width="9" stroke-linecap="round"/>
+      <rect x="178" y="70" width="150" height="148" rx="8" fill="#fbf7ef"/><rect x="178" y="128" width="150" height="16" fill="#c4122f"/><rect x="245" y="70" width="16" height="148" fill="#c4122f"/><rect x="172" y="56" width="162" height="26" rx="6" fill="#ece5d6"/><rect x="245" y="56" width="16" height="26" fill="#c4122f"/>
+      <path d="M253 56c-34-40-66-12-40 0M253 56c34-40 66-12 40 0" fill="none" stroke="#c4122f" stroke-width="9" stroke-linecap="round"/>
+      <g fill="#fbf7ef" opacity=".9"><circle cx="200" cy="100" r="3"/><circle cx="300" cy="190" r="3"/><circle cx="215" cy="185" r="3"/><circle cx="305" cy="100" r="3"/></g>
+      <rect x="128" y="164" width="88" height="54" rx="6" fill="#f2b632"/><rect x="164" y="164" width="14" height="54" fill="#0e3b2c"/><rect x="124" y="156" width="96" height="16" rx="4" fill="#dc9f1d"/><rect x="164" y="156" width="14" height="16" fill="#0e3b2c"/>
+    </svg>
+  </div>
+</header>
+
+<section class="sum" aria-label="Budget summary">
+  <div class="wrap sgrid">
+    <div class="k"><span>Total budget</span><b class="num" id="kBudget">0</b></div>
+    <div class="k"><span>Planned</span><b class="num" id="kPlanned">0</b></div>
+    <div class="k"><span>Spent</span><b class="num" id="kSpent">0</b></div>
+    <div class="k left" id="kLeftBox"><span id="kLeftL">Left to spend</span><b class="num" id="kLeft">0</b></div>
+    <div class="bar">
+      <div class="meter" role="img" id="meter" aria-label="Budget used"><i class="ms" id="mS"></i><i class="mp" id="mP"></i></div>
+      <div class="legend"><span><i class="l-s"></i>Spent</span><span><i class="l-p"></i>Ideas still to buy</span><span><i class="l-u"></i>Unplanned</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="note" id="note" role="status">Opening your list…</div>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" aria-selected="true" aria-controls="vPeople" id="tabP" data-tab="people">People</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="vShop" id="tabS" data-tab="shop">Shopping list<span class="badge" id="shopN"></span></button>
+  </div>
+
+  <div class="layout" id="vPeople" role="tabpanel" aria-labelledby="tabP">
+    <aside class="side">
+      <div class="shead"><h2>People</h2><button type="button" class="pri" id="addPerson" disabled>+ Add</button></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search people and gifts" aria-label="Search people and gifts">
+      </div>
+      <div class="people" id="people"></div>
+    </aside>
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+
+  <section class="shop hide" id="vShop" role="tabpanel" aria-labelledby="tabS"></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Holiday gift planner</span>
+    <span id="saveInfo">Your list is saved automatically.</span>
+  </div>
+</footer>
+
+<!-- Person dialog -->
+<dialog id="dPerson" aria-labelledby="dpTitle"><form id="fPerson" novalidate>
+  <div class="dhead"><h2 id="dpTitle">Add a person</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <label>Name<input id="pName" maxlength="40" placeholder="e.g. Gran" required></label>
+  <div class="r2">
+    <label>Relationship<input id="pRel" maxlength="30" placeholder="Family, friend…"></label>
+    <label>Budget<input id="pBudget" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></label>
+  </div>
+  <div><span class="flabel">Colour</span><div class="swatches" id="pSw"></div></div>
+  <p class="err" id="pErr"></p>
+  <div class="dacts"><button type="button" class="l hide" id="pDel">Remove person</button><button type="button" data-close>Cancel</button><button type="submit" class="pri">Save</button></div>
+</form></dialog>
+
+<!-- Gift dialog -->
+<dialog id="dGift" aria-labelledby="dgTitle"><form id="fGift" novalidate>
+  <div class="dhead"><h2 id="dgTitle">Edit gift</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <label>Gift<input id="gName" maxlength="80" required></label>
+  <div class="r2">
+    <label>Price<input id="gPrice" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>Status<select id="gStatus"><option value="idea">Idea</option><option value="bought">Bought</option><option value="wrapped">Wrapped</option><option value="given">Given</option></select></label>
+  </div>
+  <label>Where to buy<input id="gWhere" maxlength="60" placeholder="Shop or website"></label>
+  <label>Link<input id="gLink" type="url" placeholder="https://…"></label>
+  <label>Notes<textarea id="gNote" rows="3" maxlength="400" placeholder="Size, colour, gift receipt…"></textarea></label>
+  <p class="err" id="gErr"></p>
+  <div class="dacts"><button type="button" class="l" id="gDel">Delete gift</button><button type="button" data-close>Cancel</button><button type="submit" class="pri">Save</button></div>
+</form></dialog>
+
+<!-- Settings dialog -->
+<dialog id="dSet" aria-labelledby="dsTitle"><form id="fSet" novalidate>
+  <div class="dhead"><h2 id="dsTitle">Settings</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <div class="r2">
+    <label>Gift day<input id="sDay" type="date"></label>
+    <label>Currency<select id="sCur"><option value="R">Rand (R)</option><option value="$">Dollar ($)</option><option value="€">Euro (€)</option><option value="£">Pound (£)</option><option value="₦">Naira (₦)</option><option value="KSh ">Shilling (KSh)</option><option value="₹">Rupee (₹)</option><option value="A$">Australian dollar (A$)</option></select></label>
+  </div>
+  <label>Occasion<input id="sOcc" maxlength="30" placeholder="Christmas"></label>
+  <div class="dacts"><button type="button" data-close>Cancel</button><button type="submit" class="pri">Save</button></div>
+</form></dialog>
+
+<div class="toast hide" id="toast" role="status"><span id="tMsg"></span><button type="button" id="tBtn">Undo</button><button type="button" class="tx" id="tX" aria-label="Dismiss">×</button></div>
+
+</body>
+</html>

@@ -24,5 +24,8 @@ Published as a Claude artifact, it saves to the artifact's database, private to 
 
 ## Files
 
-- `index.html` – the whole app: markup, styles and script
+- `index.html` – page markup
+- `css/style.css` – all styles (light and dark themes, layout, print)
+- `js/theme.js` – applies the saved theme before the page draws
+- `js/app.js` – app logic: rendering, dialogs, saving
 - `screenshot.png` – how it looks
